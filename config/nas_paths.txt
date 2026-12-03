@@ -1,0 +1,4 @@
+# NAS daozang 共用資料夾可能掛在的位置（依序試，第一個存在且內有 raw/ 的就用）。
+# 路徑只准寫在 config/ 的設定檔，程式不寫死路徑。
+/Volumes/daozang
+$HOME/mnt/daozang

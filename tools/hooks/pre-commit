@@ -1,0 +1,3 @@
+#!/bin/sh
+# 存版本前秒級檢查：沒過就不存。
+exec python3 -I "$(git rev-parse --show-toplevel)/tools/checks/precheck.py"

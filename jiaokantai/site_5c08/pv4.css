@@ -1,0 +1,7 @@
+/* 預覽頁 v04 加掛 */
+[data-a="import"],[data-a="view"][data-v="defs"],[data-a="exportCSV"],[data-a="clearAll"],[data-a="ver"][data-v="16"]{display:none!important}
+.pvnum{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0}
+.pvnum label{display:inline-flex;align-items:center;gap:3px}.pvnum input{width:5.5em;min-height:30px}
+[data-a="cok"].pvwait{opacity:.55}
+#pvFullBtn[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.pvrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:4px}

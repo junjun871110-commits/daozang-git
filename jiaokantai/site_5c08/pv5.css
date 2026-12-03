@@ -1,0 +1,29 @@
+/* 預覽頁 v05 優化精簡 */
+/* E01–E05 淘汰項隱藏 */
+[data-a="pullCloud"],[data-a="ver"],[data-a="rules"],[data-a="snapBox"]{display:none!important}
+.n16:not(.pv5new){display:none!important}
+.pv5new{margin-left:3px;font-size:10px;padding:0 4px;border-radius:3px;background:var(--accent-bg);color:var(--accent)}
+/* R02 確認更新→立刻存：平常隱藏，未存或失敗才出現 */
+header [data-a="sync"]:not(.warn){display:none!important}
+/* X01 每題畫面精簡：按鈕說明段移到操作說明 */
+#main .note.btnmean{display:none}
+/* W01 寬螢幕：四格與三本並排圖隨寬度放大 */
+@media (min-width:1300px){#main .vers .ver3 svg.csv{width:100%;height:clamp(87px,16vh,320px)}#main .vcmp .zv{height:clamp(200px,32vh,620px)}}
+@media (min-width:2000px){#main .vgrid{grid-template-columns:3fr 2fr}#main .vers .ver3 svg.csv{height:clamp(150px,22vh,420px)}#main .vcmp .zv{height:clamp(300px,40vh,800px)}}
+/* L01 手機：工具列各一列可橫捲、清單收合、三本並排 */
+.pv5list{display:none}
+@media (max-width:600px){
+  header.head .bar,#pvRow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  header.head .bar>*,#pvRow>*{flex:none}
+  header.head .topline{flex-wrap:nowrap;overflow-x:auto}
+  header.head .topline h1 small{display:none}
+  .pvbar .pvt{display:none}
+  .pv5list{display:block;width:100%;margin:4px 0}
+  #main nav.pv5shut{display:none!important}
+  #main .pv5cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #main .pv5cards>*:not(.pv5card){grid-column:1/-1}
+  #main .pv5card canvas.cpcv{height:30vh!important;width:100%!important}
+  #main .pv5card{min-width:0;padding:2px!important}
+  #main .pv5card .cpvb button{padding:2px 4px;min-height:24px;font-size:11px}
+}
+.pv5todo{flex-basis:100%;font-size:13px}.pv5todo summary{cursor:pointer;font-weight:600}.pv5todo-b{max-height:50vh;overflow:auto;padding:4px 0}.pv5todo ol{margin:2px 0 6px 1.4em;padding:0}

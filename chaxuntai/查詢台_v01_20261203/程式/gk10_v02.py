@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+"""查詢台 1.0：兩道程式關卡 gk10 v02（0 tokens）＋回答稿排版＋白雲觀／中華異文候選。
+用法：python3 -I gk10_v01.py <資料包> <異體表> <譯文根目錄(:分)> <命中json> <答案json> <輸出資料夾>
+關卡一（引文）：原文引用去掉（）《》［…］後，必須是所引段（或連到下一段）原字的連續格；整合回答裡「」內文字須出現在所引段原文或譯文。
+（v02：「」內文字若是題目本身的用語，視為引用提問者，不算違規。）
+關卡二（出處）：整合回答、推論每句都有段 ID；段 ID 存在、在命中段、在讀過段；讀過段＝命中段全部；依據＝譯文v01 時所引段都要有譯文。
+異文：引文格範圍在白雲觀、中華同卷字流找相同字串（異體正規化）；找不到列最接近片段＝候選，要看圖才算數。"""
+import sys, os, json, glob, re, hashlib, datetime, difflib, collections as C
+from zoneinfo import ZoneInfo
+PK, VARF, TRR, HITF, ANSF, OUT = sys.argv[1:7]; VER = 'v02'; os.makedirs(OUT, exist_ok=True)
+def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+J = json.load(open(VARF)); par = {}
+def f(x):
+    while par[x] != x: x = par[x]
+    return x
+for k, v in J.items():
+    if not isinstance(v, list): continue
+    for g in v:
+        m = g['成員']
+        for c in m: par.setdefault(c, c)
+        for c in m[1:]:
+            a, b = f(m[0]), f(c)
+            if a != b: par[b] = a
+VK = {c: f(c) for c in par}
+def norm(t): return VK.get(t, t)
+ST = {}; SEG = {}; SEGL = []
+for b in ('gnt', 'byg', 'zh'):
+    for p in glob.glob(f'{PK}/字流_*_{b}_{VER}.json'):
+        v = re.search(r'字流_(\d+)_', p).group(1); ST[(b, v)] = json.load(open(p))['格']
+for p in sorted(glob.glob(f'{PK}/分段_*_gnt_{VER}.json')):
+    for s in json.load(open(p))['段']: SEG[s['id']] = s; SEGL.append(s['id'])
+TRS = set(); TRT = C.defaultdict(str)
+for root in TRR.split(':'):
+    for p in glob.glob(f'{root}/**/翻譯_*_甲[12]*.json', recursive=True):
+        for s in json.load(open(p))['句']: TRS.add(s['段']); TRT[s['段']] += s['譯']
+H = json.load(open(HITF)); A = json.load(open(ANSF))
+hitset = {r['段'] for r in H['命中段']}; readset = set(A.get('讀過段', []))
+def strip(s): return re.sub(r'［[^］]*］|[（）《》\s]', '', s)
+def locate(seg_ids, q):
+    """在連續段的格裡找 q；回傳 (卷, 起idx, 訖idx) 或 None。"""
+    s0 = SEG[seg_ids[0]]; v = s0['卷']; cells = ST[('gnt', v)]
+    a = s0['s']; e = SEG[seg_ids[-1]]['e']
+    txt = ''; bnd = {}
+    for i in range(a, e): bnd[len(txt)] = i; txt += cells[i][2]
+    bnd[len(txt)] = e
+    p = txt.find(q)
+    while p >= 0:
+        if p in bnd and (p + len(q)) in bnd: return v, bnd[p], bnd[p + len(q)]
+        p = txt.find(q, p + 1)
+    return None
+def render(v, a, e):
+    out = []
+    for c in ST[('gnt', v)][a:e]:
+        ch = c[2] + ('' if c[4] == '定本文字' else f'［{c[4]}］')
+        out.append(f'（{ch}）' if c[3] == '小注' else f'《{ch}》' if c[3] == '圖內字' else ch)
+    return re.sub('）（|》《', '', ''.join(out))
+def variant(v, a, e):
+    q = [norm(c[1]) for c in ST[('gnt', v)][a:e]]; L = len(q); res = {}
+    for b, name in (('byg', '白雲觀'), ('zh', '中華')):
+        cs = ST.get((b, v)); 
+        if not cs: res[name] = '無此卷字流'; continue
+        t = [norm(c[1]) for c in cs]
+        hit = [i for i in range(len(t) - L + 1) if t[i] == q[0] and t[i:i + L] == q]
+        if hit: res[name] = f'同（{cs[hit[0]][0]}）'; continue
+        best = (0, None); g3 = {tuple(q[i:i + 3]): i for i in range(max(1, L - 2))}
+        for i in range(len(t) - 2):
+            k = tuple(t[i:i + 3])
+            if k in g3:
+                st = max(0, i - g3[k]); w = t[st:st + L]; r = difflib.SequenceMatcher(None, q, w).ratio()
+                if r > best[0]: best = (r, st)
+        if best[1] is None: res[name] = '找不到相近字串（候選，待看圖）'
+        else:
+            st = best[1]; res[name] = f"不同（候選，待看圖）：{''.join(c[2] for c in cs[st:st + L])}〔{cs[st][0]}起，相似 {best[0]:.2f}〕"
+    return res
+fails = []; quotes = []
+for k, qx in enumerate(A.get('原文引用', [])):
+    sid = qx['段']; q = strip(qx['引文'])
+    if sid not in SEG: fails.append(f'引文{k+1}：段ID不存在 {sid}'); continue
+    loc = locate([sid], q)
+    if not loc:
+        i = SEGL.index(sid)
+        if i + 1 < len(SEGL) and SEG[SEGL[i + 1]]['卷'] == SEG[sid]['卷']: loc = locate([sid, SEGL[i + 1]], q)
+    if not loc: fails.append(f'引文{k+1}：和字流不同 {sid}「{qx["引文"]}」'); continue
+    v, a, e = loc; cs = ST[('gnt', v)]
+    bad = sorted({c[4] for c in cs[a:e] if c[4] != '定本文字'})
+    quotes.append({'段': sid, '卷': v, '起格': cs[a][0], '訖格': cs[e - 1][0], '起': f'{cs[a][6]} 行{cs[a][7]}', '訖': f'{cs[e-1][6]} 行{cs[e-1][7]}',
+                   '原文': render(v, a, e), '非定本狀態': bad, '異文': variant(v, a, e), '有譯文': sid in TRS, '注': qx.get('注', '')})
+for part in ('整合回答', '推論'):
+    for k, s in enumerate(A.get(part, [])):
+        ids = s.get('段', [])
+        if not ids: fails.append(f'{part}{k+1}：沒有出處'); continue
+        for sid in ids:
+            if sid not in SEG: fails.append(f'{part}{k+1}：段ID不存在 {sid}')
+            elif sid not in hitset: fails.append(f'{part}{k+1}：段不在命中段 {sid}')
+            elif sid not in readset: fails.append(f'{part}{k+1}：段沒讀過 {sid}')
+        if part == '整合回答':
+            if s.get('依據') == '譯文v01' and not all(x in TRS for x in ids): fails.append(f'整合回答{k+1}：標譯文v01 但所引段沒有譯文')
+            for qq in re.findall(r'「([^」]+)」', s['句']):
+                z = strip(qq)
+                if z and z in strip(H['題目']['題目']): continue
+                if not any(z in ''.join(c[2] for c in ST[('gnt', SEG[x]['卷'])][SEG[x]['s']:SEG[x]['e'] + 40]) or z in TRT.get(x, '') for x in ids if x in SEG):
+                    fails.append(f'整合回答{k+1}：「{qq}」不在所引段原文或譯文')
+miss = hitset - readset
+if miss: fails.append(f'讀過段少 {len(miss)} 段（命中 {len(hitset)}）')
+ok = not fails
+now = datetime.datetime.now(ZoneInfo('Asia/Taipei')).strftime('%Y-%m-%d %H:%M:%S')
+R = {'檔頭': {'名稱': f"關卡_{A['題號']}", '產生程式': 'gk10_v02.py', '程式sha256': sha(__file__)[:16], '時間(台北)': now,
+             '答案檔sha256': sha(ANSF)[:16], '命中檔sha256': sha(HITF)[:16], '資料包SHA256SUMS_全部': sha(f'{PK}/SHA256SUMS_全部.txt')[:16]},
+     '通過': ok, '不過': fails, '統計': {'引文': len(A.get('原文引用', [])), '引文過': len(quotes), '整合回答句': len(A.get('整合回答', [])),
+     '命中段': len(hitset), '讀過段': len(readset & hitset), '相關段': len(A.get('相關段', []))}, '引文': quotes}
+json.dump(R, open(f"{OUT}/關卡_{A['題號']}.json", 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+with open(f"{OUT}/回答稿_{A['題號']}.md", 'w', encoding='utf-8') as fo:
+    fo.write(f"# {A['題號']}｜{H['題目']['題目']}\n資料：快照 v03（資料包 v02）；譯文 v01（兩份獨立翻、未經審）。關卡：{'通過' if ok else '不過'}。\n\n## 一、整合回答\n")
+    for k, s in enumerate(A.get('整合回答', []), 1):
+        fo.write(f"{k}. {s['句']}〔{'；'.join(s['段'])}〕{'（依原文）' if s.get('依據') == '依原文' else ''}\n")
+    fo.write('\n## 二、原文與出處\n')
+    for k, q in enumerate(quotes, 1):
+        fo.write(f"{k}. 卷{q['卷']}｜{q['起']}–{q['訖']}｜格 {q['起格']}–{q['訖格']}\n   原文：{q['原文']}\n")
+        if q['非定本狀態']: fo.write(f"   狀態：含 {'、'.join(q['非定本狀態'])}\n")
+        fo.write(f"   異文：白雲觀 {q['異文']['白雲觀']}；中華 {q['異文']['中華']}\n")
+        if q['注']: fo.write(f"   注：{q['注']}\n")
+    if A.get('推論'):
+        fo.write('\n## 三、【個人推論】\n')
+        for k, s in enumerate(A['推論'], 1): fo.write(f"{k}. {s['句']}〔{'；'.join(s['段'])}〕\n")
+print(A['題號'], '通過' if ok else '不過', json.dumps(R['統計'], ensure_ascii=False)); [print(' ', x) for x in fails[:20]]

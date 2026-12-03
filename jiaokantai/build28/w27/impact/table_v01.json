@@ -1,0 +1,460 @@
+{
+ "說明": "影響對照表 v01（校勘台系統 27.0，2026-12-01）。依 26.0–27.0 每個 patch 改過哪檔哪函式、改壞過什麼、檔頭說明整理；【個人推論】未逐一實測的關係標 推。規則：命中 核心＝大改（全套 42 項＋reimport 全部）；否則跑列出的測試＋固定 4 項（回讀、標準頁、鍵盤抽 3 卷、跑版截圖）。表沒列到的檔或函式＝當大改。",
+ "固定": [
+  "readback",
+  "std",
+  "keys_抽3卷",
+  "跑版截圖"
+ ],
+ "全部": "ALL",
+ "檔": {
+  "store_n7.js": {
+   "功能": "存檔底層（本機＋雲端合併）",
+   "核心": true
+  },
+  "evcloud.js": {
+   "功能": "事件式雲端答案",
+   "核心": true
+  },
+  "n7.js": {
+   "功能": "正式台啟動、版本",
+   "核心": true,
+   "例外": "只改版本字串（s2xx）＝不算"
+  },
+  "n7ver.json": {
+   "功能": "版本藍條",
+   "核心": false,
+   "測試": [
+    "smoke"
+   ]
+  },
+  "judge.js": {
+   "功能": "校框題作答主程式",
+   "核心": true
+  },
+  "index.html": {
+   "功能": "主頁（內含答題、清單、下一題主程式）",
+   "核心": true
+  },
+  "patch.js": {
+   "功能": "舊台修補集合（答題流程）",
+   "核心": true
+  },
+  "dzglyph.js": {
+   "功能": "字形層（Jigmo、IDS 顯示）",
+   "核心": false,
+   "測試": [
+    "ids",
+    "idc",
+    "std",
+    "readback"
+   ]
+  },
+  "dzimg.js": {
+   "功能": "影像層（所有圖）",
+   "核心": true
+  },
+  "comp4.js": {
+   "功能": "對照圖、沒影像欄說明",
+   "核心": false,
+   "測試": [
+    "card",
+    "cs22",
+    "idc"
+   ]
+  },
+  "cmpzoom.js": {
+   "功能": "對照圖縮放",
+   "核心": false,
+   "測試": [
+    "card",
+    "composer"
+   ]
+  },
+  "aurl.js": {
+   "功能": "圖檔網址（素材庫）",
+   "核心": true
+  },
+  "amap.js": {
+   "功能": "舊路徑→素材庫網址",
+   "核心": true
+  },
+  "ask.js": {
+   "功能": "校框題提問文字",
+   "核心": false,
+   "測試": [
+    "card",
+    "smoke"
+   ]
+  },
+  "pv4.js": {
+   "功能": "卷列、卷別、全頁鈕",
+   "核心": false,
+   "測試": [
+    "bar",
+    "fu19",
+    "fub",
+    "next0",
+    "next1",
+    "next2",
+    "todo",
+    "list"
+   ]
+  },
+  "pv4map.js": {
+   "功能": "頁→卷表",
+   "核心": false,
+   "測試": [
+    "bar",
+    "todo",
+    "fu19",
+    "pg24",
+    "c6_26",
+    "toc27"
+   ]
+  },
+  "pv5.js": {
+   "功能": "清單精簡、待決定列",
+   "核心": false,
+   "測試": [
+    "bar",
+    "todo",
+    "fu19",
+    "ls22",
+    "list"
+   ]
+  },
+  "pv6.js": {
+   "功能": "清單頁、進卡片、tabs（頁對照）",
+   "核心": false,
+   "測試": [
+    "kq2",
+    "list",
+    "next0",
+    "next1",
+    "next2",
+    "move",
+    "ls22"
+   ]
+  },
+  "pv6map.js": {
+   "功能": "頁 id→本名卷表",
+   "核心": false,
+   "測試": [
+    "kq2",
+    "pg24",
+    "list"
+   ]
+  },
+  "pv7.js": {
+   "功能": "預覽頁 v07 外觀",
+   "核心": false,
+   "測試": [
+    "smoke",
+    "list"
+   ]
+  },
+  "pv8.js": {
+   "功能": "逐字頁（定本窗前身）、頁圖、校字欄頁號",
+   "核心": false,
+   "測試": [
+    "collr24",
+    "readback",
+    "std",
+    "defwin",
+    "dot1440",
+    "dot390"
+   ]
+  },
+  "pv8_2xx.js": {
+   "功能": "逐字資料（定本）",
+   "核心": true,
+   "說明": "定本資料＝大改"
+  },
+  "pv8bar.js": {
+   "功能": "共用篩選列",
+   "核心": false,
+   "測試": [
+    "bar",
+    "list",
+    "keys_框",
+    "keys_字"
+   ]
+  },
+  "pv8fix.js": {
+   "功能": "v08 修正",
+   "核心": false,
+   "測試": [
+    "readback",
+    "std"
+   ]
+  },
+  "pv9.js": {
+   "功能": "v09→v10 切換",
+   "核心": false,
+   "測試": [
+    "smoke",
+    "defwin"
+   ]
+  },
+  "pv10.css": {
+   "功能": "定本窗、目錄、他本補外觀",
+   "核心": false,
+   "測試": [
+    "readback",
+    "std",
+    "tbvis",
+    "defwin",
+    "toc27",
+    "跑版截圖"
+   ]
+  },
+  "pv11toc.js": {
+   "功能": "目錄資料",
+   "核心": false,
+   "測試": [
+    "toc27",
+    "c6_26"
+   ],
+   "說明": "改資料內容（條目）＝大改；只改格式＝小改"
+  },
+  "pv12fu.js": {
+   "功能": "是符轉校框",
+   "核心": false,
+   "測試": [
+    "fub",
+    "fu3",
+    "fu19"
+   ]
+  },
+  "pv14.js": {
+   "功能": "校框卡、校字卡裝飾、他本欄",
+   "核心": false,
+   "測試": [
+    "card",
+    "cs22",
+    "idc",
+    "tbvis"
+   ]
+  },
+  "pv15.js": {
+   "功能": "頁序、跳頁、清單列",
+   "核心": false,
+   "測試": [
+    "pg24",
+    "kq2",
+    "next0",
+    "next1",
+    "next2",
+    "fu19",
+    "ls22",
+    "list"
+   ]
+  },
+  "pv15pages.js": {
+   "功能": "頁表",
+   "核心": true,
+   "說明": "頁表資料＝大改"
+  },
+  "pv16.js": {
+   "功能": "清單小圖",
+   "核心": false,
+   "測試": [
+    "list",
+    "ls22",
+    "smoke"
+   ]
+  },
+  "pv16data.js": {
+   "功能": "v16 資料層",
+   "核心": true
+  },
+  "pv17pages.js": {
+   "功能": "整頁接回資料",
+   "核心": true
+  },
+  "pv18.js": {
+   "功能": "待決定面板、轉回、空清單、標記",
+   "核心": false,
+   "測試": [
+    "todo",
+    "fub",
+    "fu19",
+    "list",
+    "rv19b",
+    "undo",
+    "undo2"
+   ]
+  },
+  "collr24.js": {
+   "功能": "校字欄撞名頁號",
+   "核心": false,
+   "測試": [
+    "collr24",
+    "cs22",
+    "idc"
+   ]
+  },
+  "pages20.js": {
+   "功能": "頁表（卷別）",
+   "核心": true
+  },
+  "seam20.js": {
+   "功能": "接縫折線",
+   "核心": false,
+   "測試": [
+    "seam24",
+    "nbfull24",
+    "readback"
+   ]
+  },
+  "nb.js|nb234.js|nb235.js|nb_all_v02.js|nbauto.js|nbx4.js|nbfix24.js": {
+   "功能": "鄰頁拼接",
+   "核心": false,
+   "測試": [
+    "nbfull24",
+    "gate_nb",
+    "card"
+   ]
+  },
+  "gap23.js": {
+   "功能": "宮內廳缺拍",
+   "核心": false,
+   "測試": [
+    "gap24"
+   ]
+  },
+  "rvat24.js": {
+   "功能": "需重看時間",
+   "核心": false,
+   "測試": [
+    "rvat24",
+    "rv19b",
+    "todo"
+   ]
+  },
+  "pgfix24.js": {
+   "功能": "頁號修補",
+   "核心": false,
+   "測試": [
+    "pg24",
+    "kq2"
+   ]
+  },
+  "bmore20.js": {
+   "功能": "圓圈類要更多資料",
+   "核心": false,
+   "測試": [
+    "card",
+    "dot1440"
+   ]
+  },
+  "batch*.js|coll*.js|qimg*.js|cimg*.js|cword*.js|note24.js|q5ps.js|seam5b.js|collimg.js|imgm.js|roll.js|defs.js|data*.js|text17.js|imp/*|vol/*": {
+   "功能": "題目資料（判匡判字）",
+   "核心": true,
+   "說明": "題目資料＝大改（由判匡判字發）"
+  },
+  "jigmo*.woff2|cp_Jigmo*.woff|dzidc.woff2|jigmo17.css": {
+   "功能": "字型",
+   "核心": false,
+   "測試": [
+    "ids",
+    "idc",
+    "std",
+    "readback"
+   ]
+  }
+ },
+ "pv10.js 函式": {
+  "taskKinds|collCol|collTags|prep10": {
+   "功能": "定本窗準備、欄",
+   "核心": true
+  },
+  "ch|lineHTML|med|partHTML|seqLines|partsHTML|linesHTML|cutOf|paraDots|cellMed|cell|fillPage|ensureCols|fillAll|lqPump|step|lazyWatch|typeset|defItems|edItems|edLines|bands|crop": {
+   "功能": "排版主程式",
+   "核心": true
+  },
+  "idsTree|idsBox|idsHTML": {
+   "功能": "IDS 顯示",
+   "核心": false,
+   "測試": [
+    "ids",
+    "idc",
+    "readback",
+    "std"
+   ]
+  },
+  "scrollHTML|scrollHTML_v13|facs|scrollExtent|extent|offOf|copyMark|pairUp|seams": {
+   "功能": "影像捲軸、接縫",
+   "核心": true
+  },
+  "figBase|figTok|livePart|regionOf|figRes|figCols|figMark|figBg|figCell|figItem|figCover|figPlan|figsOf|figsOf_v15": {
+   "功能": "圖塊",
+   "核心": false,
+   "測試": [
+    "readback",
+    "std",
+    "tbvis",
+    "nbfull24"
+   ]
+  },
+  "defText|prewarm": {
+   "功能": "定本文字輸出",
+   "核心": false,
+   "測試": [
+    "std",
+    "readback",
+    "defwin"
+   ]
+  },
+  "curS|flist|update|go|figSwitch|vmap|sidx": {
+   "功能": "定本窗換句、跳轉",
+   "核心": false,
+   "測試": [
+    "defwin",
+    "toc27",
+    "keys_字",
+    "list"
+   ],
+   "注意": "go/update 也被清單呼叫：改簽名＝大改"
+  },
+  "search|resHTML|runSearch": {
+   "功能": "搜尋",
+   "核心": false,
+   "測試": [
+    "smoke",
+    "defwin"
+   ]
+  },
+  "C6D|T3|c6html|toc3|tocKey|tocEv|tocApply|tocSet|stampQ|toc|tocCur27|tocW27|tocWSet|tocLk": {
+   "功能": "目錄欄、目錄層級事件",
+   "核心": false,
+   "測試": [
+    "toc27",
+    "c6_26",
+    "defwin"
+   ],
+   "注意": "tocEv/tocApply/stampQ 寫 D().log 事件＝存檔格式；改資料格式＝大改"
+  }
+ },
+ "改壞紀錄（補表依據）": [
+  "26.0 k3 他本補 CSS 被三本差異關閉蓋掉 → pv10.css 加 tbvis",
+  "27.0 m1 跨卷頁卷別 → pv4/pv5/pv15/pv18/index.html 加 fu19",
+  "27.0 m3 撞名頁查卷 → 逐字資料（pv8_2xx）＋pages20 加 toc27、c6_26",
+  "27.0 m11 圖上他本補 → 回讀要排除 .ftb（readback 改 t_readback27）",
+  "27.0 m12 目錄改版：新函式 tocCur27（目前位置）、tocW27／tocWSet（拖拉寬度）列入目錄；第一版動到 cell、defItems（核心）→ 改寫成畫完後由目錄側補標記",
+  {
+   "日期": "2026-12-01",
+   "版": "s27e 前（m18 v01）",
+   "改": "pv18.js 開站預設清單停待確認時呼叫 UI.prefChanged",
+   "壞": "存檔＋合併後延遲重畫，蓋掉 fub 第一題「轉回」鈕（1/11）",
+   "補": "開站預設值不可呼叫 UI.prefChanged；pv18 開站段改動＝跑 fub 11 次"
+  },
+  {
+   "日期": "2026-12-01",
+   "版": "m19",
+   "改": "index.html rvOf、__RVS 加名單（不用重看 107 題）",
+   "注意": "核心函式＝大改；任何改 decided／cok／rvOf 的都要跑 t_m19cj27（待確認＋一致＋已確認＝全部）與全套"
+  }
+ ]
+}

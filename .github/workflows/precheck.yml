@@ -1,0 +1,12 @@
+# GitHub 上的第二道保險：每次推送再跑一次秒級檢查。
+name: 秒級檢查
+on: [push]
+jobs:
+  precheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: python3 -I tools/checks/precheck.py --all

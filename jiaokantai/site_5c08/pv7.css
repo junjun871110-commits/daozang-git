@@ -1,0 +1,81 @@
+/* 預覽頁 v07 */
+/* 2. 底部固定按鈕列（位置與大小每題一樣） */
+body.pv7kb #main .kb.tact,body.pv7ck #main .cokrow{position:fixed!important;left:0;right:0;bottom:0;z-index:35;margin:0!important;background:var(--panel);border-top:1px solid var(--line2);box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+body.pv7kb{padding-bottom:64px}body.pv7ck{padding-bottom:72px}
+body.pv7kb #main .kb.tact{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;height:56px;padding:0 16px 0 calc(16px + 248px)}
+body.pv7kb #main .kb.tact>button{flex:none;height:40px;margin:0;justify-content:center;overflow:hidden;white-space:nowrap}
+body.pv7kb #main .kb.tact [data-a="okVer"]{width:160px}
+body.pv7kb #main .kb.tact [data-a="pickVer"]{width:96px}
+body.pv7kb #main .kb.tact [data-a="taskMore"]{width:116px}
+body.pv7kb #main .kb.tact [data-a="taskUnknown"]{width:130px}
+body.pv7ck #main .cokrow{display:flex!important;flex-wrap:nowrap;align-items:center;gap:10px;height:64px;padding:0 16px 0 calc(16px + 248px)}
+body.pv7ck #main .cokrow .cans{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;height:56px}
+body.pv7ck #main .cokrow .cans>*{flex:none}
+body.pv7ck #main .cokrow .cokr{flex:none;width:430px;height:48px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:8px}
+body.pv7ck #main .cokrow .pv7slot{flex:none;width:214px;height:44px;overflow:hidden;display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+body.pv7ck #main .cokrow .pv7slot .tvleg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+body.pv7ck #main .cokrow .pv7slot button{flex:none;height:32px;min-height:0;padding:2px 6px;font-size:12px}
+body.pv7ck #main .cokrow [data-a="cok"],body.pv7ck #main .cokrow [data-a="cnext"]{flex:none;width:200px;height:44px;margin:0}
+/* 3. 校框題版面「甲」 */
+#main .pv7a .jq:not(.pv7open){display:none}
+#main .pv7a .pv7jq{display:flex;width:100%;align-items:center;gap:10px;text-align:left;margin:4px 0 6px;background:var(--hold-bg);border-color:var(--line2);min-height:34px}
+#main .pv7a .pv7jqt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
+#main .pv7a .pv7jqm{flex:none;font-size:12px;color:var(--accent)}
+#main .pv7a .vgrid{display:flex!important;flex-direction:column;gap:8px;grid-template-columns:none!important}
+#main .pv7a .vleft,#main .pv7a .vright{width:100%!important;max-width:none!important}
+#main .pv7a .pv7vers{display:grid;grid-template-columns:repeat(var(--pv7n,4),minmax(0,1fr));gap:8px}
+#main .pv7a .pv7cell{display:flex;flex-direction:column;gap:4px;min-width:0}
+#main .pv7a .pv7cell .ver3{width:100%!important;min-width:0;margin:0}
+#main .pv7a .pv7cell .ver3 svg.csv{width:100%!important;height:clamp(130px,calc(100dvh - 690px),520px)!important}
+#main .pv7a .pv7cell [data-a="editFrom"]{width:100%;margin:0}
+#main .pv7a .vright{display:flex!important;flex-direction:row;gap:10px;align-items:stretch}
+#main .pv7a .vright .vloc{flex:none;width:170px}
+#main .pv7a .vright .vcmp{flex:1 1 auto;min-width:0;min-height:0}
+#main .pv7a .vcmp .zv{flex:none!important;min-height:0!important;height:clamp(110px,calc(100dvh - 770px),340px)!important}
+#main .pv7a .vcmp .zhint{display:none}
+#main .pv7a>.note{display:none}
+body.pv7kb #main section.col.det>p.note{display:none}
+
+@media (max-width:800px){
+  body.pv7kb #main .kb.tact,body.pv7ck #main .cokrow{padding-left:8px;padding-right:8px}
+}
+@media (max-width:600px){
+  body.pv7kb{padding-bottom:112px}body.pv7ck{padding-bottom:124px}
+  body.pv7kb #main .kb.tact{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:44px 44px;height:104px;gap:6px;padding:6px 8px;align-items:stretch}
+  body.pv7kb #main .kb.tact>button{width:auto!important;height:auto;font-size:13px;padding:2px 4px}
+  body.pv7kb #main .kb.tact [data-a="okVer"]{grid-column:1/-1}
+  body.pv7ck #main .cokrow{flex-direction:column;height:116px;gap:4px;padding:4px 8px;align-items:stretch}
+  body.pv7ck #main .cokrow .cans{height:52px;flex:none}
+  body.pv7ck #main .cokrow .cokr{width:100%}
+  body.pv7ck #main .cokrow .pv7slot{flex:1 1 auto;width:auto;min-width:0}
+  body.pv7ck #main .cokrow [data-a="cok"],body.pv7ck #main .cokrow [data-a="cnext"]{width:170px}
+  #main .pv7a .pv7vers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #main .pv7a .pv7cell .ver3 svg.csv{height:140px!important}
+  #main .pv7a .vright{flex-direction:column}
+  #main .pv7a .vright .vloc{width:100%}
+}
+/* v07 頁籤篩選（Jun 18:04） */
+#pv6tabs .pv7tog{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;min-height:30px;font-size:14px;max-width:100%}
+#pv6tabs .pv7tog .pv6cur{font-size:15px}
+#pv6tabs .pv7fl{color:var(--muted)}
+#pv6tabs .seg{display:flex;flex-wrap:wrap;gap:0;width:fit-content;max-width:100%}
+#pv6tabs .seg button{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;min-height:30px;font-size:13px}
+#pv6tabs .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+#pv6tabs .seg button[aria-pressed="true"] small{color:#fff}
+#pv6tabs .pv7ed small{font-size:11px;color:var(--faint);margin-left:2px}
+#pv6tabs .pv7none{font-size:13px;color:var(--muted);padding:4px 2px}
+@media (max-width:600px){#pv6tabs .seg{flex-wrap:nowrap;overflow-x:auto}#pv6tabs .seg button{flex:none;padding:3px 8px}}
+#main section.col.det.pv7a{grid-template-columns:minmax(0,1fr)}
+#main .pv7a>*{min-width:0;max-width:100%}
+#main .pv7a .pv7jq{min-width:0;max-width:100%}
+
+/* v08 頁籤三層（Jun 18:33） */
+#pv6tabs .pv8eds{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line2)}
+#pv6tabs .pv8eds button{border:1px solid transparent;border-bottom:none;border-radius:6px 6px 0 0;background:transparent;padding:5px 12px;min-height:32px;font-size:14px;margin-bottom:-1px;display:inline-flex;gap:5px;align-items:center}
+#pv6tabs .pv8eds button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+#pv6tabs .pv8eds button[aria-selected="true"] small{color:#fff}
+#pv6tabs .pv8eds small{font-size:11px;color:var(--faint)}
+#pv6tabs .pv7st .pv7n{margin-left:4px;font-size:11px;opacity:.85}
+#pv6tabs .pv8tt{font-weight:600}
+#pv6tabs .pv8pgs{display:flex;flex-wrap:wrap;gap:4px}
+@media (max-width:600px){#pv6tabs .pv8eds{flex-wrap:nowrap;overflow-x:auto}#pv6tabs .pv8eds button{flex:none;padding:5px 9px}#pv6tabs .pv8pgs{flex-wrap:nowrap;overflow-x:auto}}

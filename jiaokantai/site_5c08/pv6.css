@@ -1,0 +1,18 @@
+/* 預覽頁 v06：整頁頁籤 */
+#main .pvhead .tabs{display:none!important}
+#pv6tabs{display:flex;flex-direction:column;gap:4px;margin:2px 0 6px;flex-basis:100%;width:100%}
+.pv6line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pv6cur{font-size:15px}.pv6sep{color:var(--faint)}
+.pv6leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:12px;color:var(--muted)}
+.pv6leg span{display:inline-flex;align-items:center;gap:4px}
+.pv6row{display:flex;align-items:flex-start;gap:8px}
+.pv6ed{flex:none;width:3.6em;padding-top:5px;font-size:13px}
+.pv6pgs{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.pv6pgs button{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;min-height:28px;font-size:13px}
+.pv6pgs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);font-weight:600}
+.pv6pgs small{font-size:11px;color:var(--faint)}
+.pv6dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:var(--line3)}
+.pv6dot.pend{background:var(--hold)}.pv6dot.done{background:var(--ok)}
+.pv6dot.new{width:11px;height:11px;box-shadow:0 0 0 2px var(--hold-bg),0 0 0 3px var(--hold)}
+@media (max-width:600px){.pv6pgs{flex-wrap:nowrap;overflow-x:auto}.pv6ed{width:3.2em}}
+@media (max-width:600px){.pv5todo{min-width:0;max-width:100%;width:100%;overflow:hidden}.pv5todo summary{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.pvbar{row-gap:2px}}

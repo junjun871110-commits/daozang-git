@@ -1,0 +1,16 @@
+/* 預覽頁 v03 提示列（pv3） */
+.pvbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 14px;background:#fff4c2;color:#3d2f00;border-bottom:2px solid #d9a400;font-size:14px}
+:root[data-theme=dark] .pvbar{background:#3a3000;color:#ffe9a3;border-color:#b38900}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pvbar{background:#3a3000;color:#ffe9a3;border-color:#b38900}}
+.pvbar strong{font-weight:700}.pvbar .pvt{flex:1 1 auto;min-width:0}
+.pvbar .pvbtns{display:flex;flex-wrap:wrap;gap:6px}
+.pvbar button{min-height:32px;padding:4px 10px;font-size:14px}
+.pvbar .pvdanger{border-color:var(--danger,#b91c1c);color:var(--danger,#b91c1c)}
+.pvjson{width:100%;font:12px/1.4 ui-monospace,Menlo,monospace;margin-top:8px;box-sizing:border-box}
+.pvacts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.pvmsg{min-height:1.2em;margin:2px 0;font-size:13px}.pvnote{font-size:13px;opacity:.85}
+.pvdemo .pvsec{margin:10px 0}.pvdemo h4{margin:0 0 4px;font-size:14px}
+.pvlist{list-style:none;margin:0;padding:0;display:grid;gap:4px}.pvlist li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pvgo{min-height:32px;padding:3px 10px;font-size:14px}.pvsub{font-size:13px;opacity:.85;min-width:0}
+.pvseeding{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}
+.pvseeding div{background:#fff;color:#222;padding:18px 22px;border-radius:6px;font-size:15px;max-width:90vw}
+@media(max-width:600px){.pvbar{font-size:12px;padding:4px 8px;gap:4px}.pvbar .pvt{flex-basis:100%}.pvbar .pvbtns{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.pvbar button{min-height:30px;padding:2px 8px;font-size:13px;white-space:nowrap}}

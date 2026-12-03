@@ -1,0 +1,4 @@
+#!/bin/sh
+# 存版本後：①當天第一次就備份到 NAS（新檔名、不覆寫）②同步 GitHub（去掉不推的檔）。失敗都不影響已存的版本。
+python3 -I "$(git rev-parse --show-toplevel)/tools/backup/nas_daily.py" || true
+python3 -I "$(git rev-parse --show-toplevel)/tools/github/sync_github.py" || true

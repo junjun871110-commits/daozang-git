@@ -1,0 +1,23 @@
+# 不推 GitHub 的檔（總監 12/03 18:45 決定：程式和題目資料混在一起的檔只留本機與 NAS）。
+# 判定：長行（>2000 字）佔 50% 以上的站台檔。之後把資料拆成獨立資料檔，程式部分才推。
+# 一行一個路徑；也可寫資料夾（結尾加 /）。
+jiaokantai/site_5c08/batch19.js
+jiaokantai/site_5c08/batch26.js
+jiaokantai/site_5c08/batch27.js
+jiaokantai/site_5c08/batch28.js
+jiaokantai/site_5c08/batch29.js
+jiaokantai/site_5c08/batch30.js
+jiaokantai/site_5c08/batch31.js
+jiaokantai/site_5c08/cimg24.js
+jiaokantai/site_5c08/cimg24b.js
+jiaokantai/site_5c08/cimg24c.js
+jiaokantai/site_5c08/cimg25.js
+jiaokantai/site_5c08/coll25.js
+jiaokantai/site_5c08/cword24d.js
+jiaokantai/site_5c08/pages20.js
+jiaokantai/site_5c08/pv15pages.js
+jiaokantai/site_5c08/pv16data.js
+jiaokantai/site_5c08/pv17pages.js
+jiaokantai/site_5c08/qimg25.js
+jiaokantai/site_5c08/qimg26.js
+jiaokantai/site_5c08/seam5b.js

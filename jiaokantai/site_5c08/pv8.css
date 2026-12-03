@@ -1,0 +1,118 @@
+/* 預覽頁 v08：共用篩選列＋逐字重做 */
+header .bar>.seg[aria-label="篩選"],header .bar>.seg[aria-label="分類"],header .bar>.seg[aria-label="版本"],header .bar>.sep.cardsonly{display:none!important}
+#pvRow>.tvleg:first-child,#pvRow #pvVolSeg,#pvRow #pvVolSeg+.sep{display:none!important}
+#pv8bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+#pv8bar .pv8lab{font-size:12px;color:var(--muted);margin-left:6px}
+#pv8bar .pv8lab:first-child{margin-left:0}
+#pv8bar .seg button{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;min-height:30px;font-size:13px}
+#pv8bar .seg button small{font-size:11px;color:var(--faint)}
+#pv8bar .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+#pv8bar .seg button[aria-pressed="true"] small{color:#fff}
+@media (max-width:600px){#pvRow{flex-wrap:wrap}#pv8bar{flex-wrap:wrap;width:100%}#pv8bar .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%}#pv8bar .seg button{flex:none;padding:3px 7px}}
+/* 整頁：頁列 */
+#pv6tabs .pv8pgrow{display:flex;align-items:flex-start;gap:8px}
+#pv6tabs .pv8pgrow .pv8lab{flex:none;font-size:12px;color:var(--muted);padding-top:6px}
+#pv6tabs .pv8pgs{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+@media (max-width:600px){#pv6tabs .pv8pgs{flex-wrap:nowrap;overflow-x:auto}}
+/* 逐字 */
+#pv8{display:flex;flex-direction:column;gap:8px;padding:6px 0 10px}
+.pv8empty{padding:24px}
+.pv8bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.pv8bar>.seg[aria-label="篩選"]{display:none}
+.pv8bar .seg button small{margin-left:4px;font-size:11px;color:var(--faint)}
+.pv8bar .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pv8nav{display:inline-flex;align-items:center;gap:6px}
+.pv8pos{font-size:14px;min-width:9em;text-align:center}
+.pv8leg{font-size:12px;color:var(--muted);max-width:100%}
+.pv8leg summary{cursor:pointer}
+.pv8leg p{margin:4px 0;max-width:72em}
+.pv8eds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pv8ed{border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);padding:6px 8px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pv8ed h3{margin:0;font-size:15px;display:flex;gap:8px;align-items:baseline}
+.pv8ed h3 small{font-weight:400;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv8img{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;background:var(--bg2,#eee);border-radius:4px}
+.pv8crops{display:flex;flex-direction:row-reverse;gap:6px;align-items:flex-start;justify-content:center;flex:none;margin:0 auto}
+.pv8crop{position:relative;flex:none;background-color:#ddd;background-repeat:no-repeat;box-shadow:0 0 0 1px var(--line2)}
+.pv8crop i{position:absolute;display:block}
+.pv8crop .pv8line{border:2px solid #dc2626;border-radius:2px;pointer-events:none}
+.pv8crop .pv8box{cursor:pointer;border-radius:1px}
+.pv8crop .pv8box:hover{box-shadow:inset 0 0 0 1px #2563eb}
+.pv8crop .pv8box.on{background:rgba(37,99,235,.28);box-shadow:0 0 0 2px #2563eb}
+.pv8pg{font-size:11px;color:var(--muted);margin-top:2px;text-align:center}
+.pv8none{font-size:13px;color:var(--muted);padding:8px}
+.pv8txt{font-size:20px;line-height:1.75;font-family:DZX,var(--serif,"Noto Serif TC",serif);max-height:6.2em;overflow:auto;word-break:break-all}
+.pv8def{border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);padding:6px 8px;display:flex;flex-direction:column;min-height:0}
+.pv8def h3{margin:0 0 4px;font-size:15px}
+.pv8def h3 small{font-weight:400;color:var(--muted);font-size:12px}
+.pv8full{font-size:19px;line-height:1.9;font-family:DZX,var(--serif,"Noto Serif TC",serif);overflow:auto;height:clamp(150px,calc(100dvh - 720px),900px);word-break:break-all;scroll-behavior:auto}
+.pv8s{border-radius:3px}
+.pv8s.cur{background:var(--accent-bg,#e7eef8);box-shadow:0 0 0 2px var(--accent-bg,#e7eef8)}
+.pv8gap{color:var(--faint);margin:0 6px}
+.pv8ch{cursor:pointer;border-radius:2px;position:relative}
+.pv8ch.d{background:#fde68a}
+.pv8ch.s1{text-decoration:underline 2px #d97706;text-underline-offset:4px}
+.pv8ch.s2{outline:1px solid #9ca3af;color:#6b7280}
+.pv8ch.s3{color:#7c3aed}
+.pv8ch.n{font-size:.72em}
+.pv8ch.ids{font-size:.6em}
+.pv8ch.gap{color:#b45309;opacity:.6}
+.pv8ch.on{outline:2px solid #2563eb;background:rgba(37,99,235,.18)}
+.pv8fl{font-size:9px;color:#be123c;margin-left:1px;font-family:DZX,sans-serif;vertical-align:super}
+.pv8pu{color:var(--muted)}
+.pv8q{font-size:10px;line-height:1;padding:1px 3px;min-height:0;min-width:0;border-radius:3px;vertical-align:super;margin:0 1px;font-family:DZX,sans-serif;border:1px solid}
+.pv8q.pend{background:#fff7ed;border-color:#ea580c;color:#c2410c}
+.pv8q.done{background:#ecfdf5;border-color:#059669;color:#047857}
+.pv8q.qk{border-style:dashed}
+.pv8leg .s1{text-decoration:underline 2px #d97706}.pv8leg .s2{outline:1px solid #9ca3af}.pv8leg .s3{color:#7c3aed}
+#pv8ret{position:fixed;right:16px;top:186px;z-index:60;background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+@media (max-width:900px){
+  .pv8eds{grid-template-columns:minmax(0,1fr)}
+  .pv8full{height:50vh}
+  #pv8ret{top:auto;bottom:110px;right:8px}
+}
+@media (prefers-color-scheme:dark){.pv8ch.d{background:#78350f}.pv8q.pend{background:#431407}.pv8q.done{background:#022c22}}
+/* v08 修正：校字清單篩選鈕固定一行、黏在清單頂端（Jun 18:39） */
+#main nav.col.list .cflt{display:flex;flex-wrap:nowrap;gap:3px;overflow-x:auto;position:sticky;top:0;z-index:2;background:var(--panel);padding:2px 0 4px;margin:0 0 4px;scrollbar-width:thin}
+#main nav.col.list .cflt button{flex:none;white-space:nowrap;padding:2px 6px;min-height:26px;font-size:12px}
+.pv8old{margin-top:18px}
+#main nav.col.list.pv8pin{padding-top:0}
+#main nav.col.list.pv8pin #csrch{position:sticky;top:0;z-index:3;margin-top:0;margin-bottom:0}
+#main nav.col.list.pv8pin .cflt{margin-top:0}
+
+/* P19BAR（19.0，18.0 補充第五節）：篩選列位置固定
+   根因：篩選列是一整條會換行的 flex；數字位數變（88→9）、0 的鈕被藏、換題型整排換內容、選中變粗體，都會改鈕寬或換行點，整片往後推。
+   作法：分成固定的排（卷／題型＋狀態＋本／分類），每排不換行（放不下就橫捲）、高度固定；每個鈕的數字一格等寬、先留 4 位；選中只換底色不換字重；頂端狀態列不換行。 */
+#pv8bar{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:4px;width:100%;min-width:0}
+#pv8bar .p19r{display:flex;flex-wrap:nowrap;align-items:center;gap:0 8px;height:34px;min-height:34px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;white-space:nowrap}
+#pv8bar .p19r .seg{flex:none;flex-wrap:nowrap;max-width:none;overflow:visible}
+#pv8bar .p19r .pv8lab{flex:none;margin-left:6px}
+#pv8bar .p19r .pv8lab:first-child{margin-left:0}
+#pv8bar .seg button{flex:none;white-space:nowrap;font-weight:400!important}
+#pv8bar .seg button[aria-pressed="true"]{font-weight:400!important}
+#pv8bar .seg button .p19n{display:inline-block;min-width:4ch;text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+#pv8bar .seg button.p19z:not([aria-pressed="true"]){opacity:.5}
+#pv8bar .seg button.p19off{opacity:.35;cursor:not-allowed}
+#pv8bar .sw.sw0{visibility:hidden}
+#pv8bar .tvleg{flex:none}
+#pv8bar .pv15prog{display:inline-block;min-width:13em;flex:none}
+#pvRow{flex-wrap:nowrap;flex-direction:column;align-items:flex-start}
+header.head .topline{flex-wrap:nowrap;min-width:0;height:26px;overflow:visible}
+header.head .topline > *{flex-shrink:0}
+header.head .topline h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+header.head .topline .syncbar{flex-shrink:1}
+header.head .topline .syncbar{min-width:0;max-width:46vw;overflow:hidden}
+header.head .topline .syncbar .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+header.head > .bar:not(#pvRow){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#pv5Other{font-variant-numeric:tabular-nums;min-width:6.5em}
+#main nav.col.list .cflt button .n19{display:inline-block;min-width:4ch;text-align:right;font-size:inherit;font-variant-numeric:tabular-nums;margin-left:3px}
+#main nav.col.list .cflt button.p19z:not([aria-pressed="true"]){opacity:.5}
+@media (max-width:600px){#pvRow{flex-wrap:nowrap}#pv8bar{flex-wrap:nowrap;width:100%}#pv8bar .p19r{max-width:100%}#pv8bar .seg{overflow:visible}}
+
+/* P19RV：「最近看過」固定一行、不換行（多的橫捲），有沒有題高度都一樣 */
+#main nav .pv15top .p19rec{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;height:30px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none}
+#main nav .pv15top .p19rec > *{flex:none}
+#main nav .pv15top .p19rec .p19none{font-style:normal;font-size:12px;color:var(--faint)}
+/* P19KEY：清單不讓瀏覽器自動「捲動錨定」改捲動位置（只由 __LSCROLL 捲） */
+#main nav.col.list{overflow-anchor:none}
+
+/* D20CF：選取不改字重（避免寬度變、鄰鈕位移） */#main .cflt button[aria-pressed="true"]{font-weight:400!important;text-shadow:.35px 0 0 currentColor,-.35px 0 0 currentColor}
