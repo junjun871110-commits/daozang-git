@@ -45,6 +45,6 @@
 2. 看某檔的歷史：`git log --follow -- 路徑`；看改了哪幾行：`git show 版本號`。
 
 ## 五、GitHub
-1. 每次存版本後，`tools/github/sync_github.py` 把 main 去掉不推的檔，存成本機分支 github，再推到 GitHub 私人存放處的 main。本機 main 不受影響。
-2. 遠端名稱 github；權杖由 Jun 自己存在 .git/github_credential（不在版本庫裡、不推送）。沒設遠端或沒權杖時只更新本機分支並提示。
+1. 每次存版本後，`tools/github/sync_github.py` 把 main 去掉不推的檔，存成本機分支 github；Mac 本機的系統排程（tools/github/mac_push.sh，每 5 分鐘）再推到 GitHub 私人存放處的 main。Claude 工作區的網路不准推送，所以推送一定在 Mac 本機做。本機 main 不受影響。安裝排程：在 Mac 終端機執行一次 `sh ~/daozang-git/tools/github/install_mac_push.sh`。
+2. 遠端名稱 github；權杖由 Jun 自己存在 .git/github_credential（不在版本庫裡、不推送）。推送紀錄在 .git/github_push.log。
 3. GitHub 上再跑一次秒級檢查（.github/workflows/precheck.yml）。
